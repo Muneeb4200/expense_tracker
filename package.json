@@ -1,0 +1,16 @@
+{
+  "name": "expense-tracker-with-charts",
+  "version": "1.0.0",
+  "description": "Web Frameworks semester project: expense tracker with charts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

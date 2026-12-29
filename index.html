@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Expense Tracker</h1>
+    <div class="actions">
+      <span id="userName"></span>
+      <button id="themeBtn" class="ghost" type="button">Dark mode</button>
+      <button id="logoutBtn" class="ghost" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <p id="message" role="alert" hidden></p>
+
+  <main id="authView" class="card auth" hidden>
+    <h2 id="authTitle">Log in</h2>
+    <form id="authForm">
+      <label id="nameField" hidden>Name <input name="name" maxlength="50" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="8" maxlength="72"></label>
+      <button id="authBtn">Log in</button>
+    </form>
+    <button id="switchBtn" class="link" type="button">New here? Create an account</button>
+  </main>
+
+  <main id="appView" hidden>
+    <section class="toolbar">
+      <label>Month <input id="month" type="month" required></label>
+    </section>
+
+    <p id="budgetWarning" class="warning" hidden></p>
+
+    <section class="stats">
+      <div class="card"><span>Income (month)</span><strong id="income" class="income"></strong></div>
+      <div class="card"><span>Expenses (month)</span><strong id="expense" class="expense"></strong></div>
+      <div class="card"><span>Balance (all time)</span><strong id="balance"></strong></div>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h2>Spending by category</h2><div class="chart"><canvas id="pieChart"></canvas></div>
+        <p id="noSpending" class="muted" hidden>No expenses in this month.</p></div>
+      <div class="card"><h2>6 month trend</h2><div class="chart"><canvas id="trendChart"></canvas></div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 id="formTitle">Add transaction</h2>
+        <form id="txForm">
+          <label>Type <select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          <label>Category <select name="categoryId" required></select></label>
+          <label>Amount (Rs) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+          <label>Date <input name="date" type="date" required></label>
+          <label>Note <input name="note" maxlength="200"></label>
+          <label class="check" id="repeatField"><input name="repeat" type="checkbox"> Repeat every month from this date</label>
+          <button id="saveBtn">Add</button>
+          <button id="cancelBtn" type="button" class="secondary" hidden>Cancel</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Monthly budget</h2>
+        <form id="budgetForm">
+          <label>Limit (Rs, 0 = off) <input name="budget" type="number" min="0" step="0.01" required></label>
+          <button>Save budget</button>
+        </form>
+        <h2>Custom categories</h2>
+        <form id="categoryForm">
+          <label>Name <input name="name" maxlength="30" required></label>
+          <label>Type <select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          <button>Add category</button>
+        </form>
+        <ul id="categoryList" class="chips"></ul>
+        <h2>Recurring</h2>
+        <ul id="recurringList"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Transactions</h2>
+      <form id="filterForm" class="filters">
+        <label>From <input name="from" type="date"></label>
+        <label>To <input name="to" type="date"></label>
+        <label>Type <select name="type"><option value="">All</option><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        <label>Category <select name="categoryId"></select></label>
+        <button type="reset" class="secondary">Clear</button>
+        <button type="button" id="exportBtn" class="secondary">Export CSV</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted" hidden>No transactions found.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
